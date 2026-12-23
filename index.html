@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة خطوبة | طارق آل المنصور &amp; ليان آل الحسن</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #faf7f2;
+      --ivory-soft: #f3ede2;
+      --gold: #c5a059;
+      --gold-light: #e7cf9c;
+      --gold-dark: #9c7a38;
+      --burgundy: #3d0e14;
+      --burgundy-deep: #24070b;
+      --sepia: #2b2420;
+      --sepia-soft: #5c5048;
+      --glass-ivory: rgba(250, 247, 242, 0.82);
+      --glass-border: rgba(197, 160, 89, 0.42);
+      --shadow-editorial: 0 20px 50px rgba(36, 7, 11, 0.16);
+      --shadow-card: 0 12px 30px rgba(43, 36, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #1b0d10;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      color: var(--sepia);
+      background: #1b0d10;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ==================== DESKTOP AMBIENT BACKDROP ==================== */
+    .desktop-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .desktop-backdrop-img {
+      position: absolute;
+      inset: -36px;
+      width: calc(100% + 72px);
+      height: calc(100% + 72px);
+      object-fit: cover;
+      filter: blur(30px) brightness(0.36) saturate(0.85);
+      transform: scale(1.06);
+    }
+
+    .desktop-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(61, 14, 20, 0.25), rgba(18, 8, 10, 0.72));
+    }
+
+    /* ==================== MOBILE INVITATION SHELL ==================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--ivory);
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.62);
+      overflow-x: hidden;
+      padding-bottom: 98px;
+    }
+
+    /* Sparkle Canvas */
+    #sparkle-canvas {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.35s ease;
+    }
+
+    #sparkle-canvas.hidden {
+      opacity: 0;
+    }
+
+    /* ==================== 1. GRAND OPENING CURTAIN ==================== */
+    .curtain-overlay {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.15s ease, visibility 1.15s ease;
+    }
+
+    .curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-leaf {
+      position: absolute;
+      top: 0;
+      width: 50.4%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 48px rgba(18, 4, 6, 0.55);
+    }
+
+    .curtain-leaf-left {
+      left: 0;
+      border-right: 1px solid rgba(231, 207, 156, 0.45);
+    }
+
+    .curtain-leaf-right {
+      right: 0;
+      border-left: 1px solid rgba(231, 207, 156, 0.45);
+    }
+
+    .curtain-bg-photo {
+      position: absolute;
+      top: 0;
+      width: 200%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .curtain-leaf-left .curtain-bg-photo {
+      left: 0;
+    }
+
+    .curtain-leaf-right .curtain-bg-photo {
+      right: 0;
+    }
+
+    .curtain-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(36, 7, 11, 0.34) 0%, rgba(28, 6, 9, 0.72) 100%),
+        linear-gradient(to bottom, rgba(36, 7, 11, 0.48), rgba(24, 4, 7, 0.68));
+    }
+
+    .curtain-overlay.opened .curtain-leaf-left {
+      transform: translateX(-102%);
+    }
+
+    .curtain-overlay.opened .curtain-leaf-right {
+      transform: translateX(102%);
+    }
+
+    .curtain-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .curtain-overlay.opened .curtain-center {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .double-ring-monogram {
+      position: relative;
+      width: 148px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .monogram-letters {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(36, 7, 11, 0.52);
+      border: 1px solid rgba(231, 207, 156, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .curtain-en-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .curtain-couple {
+      font-family: 'Amiri', serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--ivory);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .open-invitation-btn {
+      margin-top: 8px;
+      padding: 13px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 207, 156, 0.78);
+      background: rgba(250, 247, 242, 0.16);
+      backdrop-filter: blur(12px);
+      color: var(--ivory);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 22px rgba(197, 160, 89, 0.28);
+      transition: transform 0.28s ease, background 0.28s ease, color 0.28s ease;
+    }
+
+    .open-invitation-btn:hover,
+    .open-invitation-btn:active {
+      background: var(--gold);
+      color: var(--burgundy-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== FLOATING CONTROLS ==================== */
+    .floating-controls {
+      position: fixed;
+      top: 14px;
+      z-index: 45;
+      width: 100%;
+      max-width: 440px;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 207, 156, 0.55);
+      background: rgba(43, 36, 32, 0.62);
+      color: var(--ivory);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    /* ==================== 2. HERO SECTION (ARCHED LACE & TULLE FRAME) ==================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--ivory-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 0;
+      transition: transform 1.4s ease;
+    }
+
+    .hero-section.in-view .hero-frame-img {
+      transform: scale(1.02);
+    }
+
+    /* Soft veil over lower draped white tulle area only */
+    .hero-tulle-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62%;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(250, 247, 242, 0) 0%,
+        rgba(250, 247, 242, 0.56) 26%,
+        rgba(250, 247, 242, 0.88) 58%,
+        rgba(250, 247, 242, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-tulle-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 22px 34px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hero-verse {
+      font-family: 'Amiri', serif;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--burgundy);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(250, 247, 242, 0.82);
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      color: var(--burgundy);
+    }
+
+    .hero-en-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 27px;
+      color: var(--gold-dark);
+      line-height: 1.1;
+    }
+
+    .hero-names-card {
+      width: 100%;
+      margin-top: 2px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-person {
+      font-family: 'Amiri', serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--sepia);
+      line-height: 1.3;
+    }
+
+    .hero-family {
+      color: var(--burgundy);
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--gold-dark);
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    .hero-hosts {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--sepia-soft);
+      margin-top: 2px;
+    }
+
+    /* ==================== SECTION REVEAL & HEADERS ==================== */
+    .editorial-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.99);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 31px;
+      color: var(--gold-dark);
+      line-height: 1.05;
+    }
+
+    .section-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: var(--sepia);
+    }
+
+    .gold-rule {
+      width: 96px;
+      height: 1px;
+      margin: 8px auto 0;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    /* ==================== 3. CALENDAR & DATE SECTION ==================== */
+    .calendar-section {
+      padding: 40px 18px 38px;
+      background-color: var(--ivory);
+    }
+
+    .calendar-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.36;
+      filter: saturate(0.75);
+      z-index: 0;
+    }
+
+    .calendar-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(250, 247, 242, 0.84) 0%,
+        rgba(250, 247, 242, 0.78) 50%,
+        rgba(250, 247, 242, 0.90) 100%
+      );
+      z-index: 1;
+    }
+
+    .calendar-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .deckled-calendar {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 24px 16px 22px;
+      box-shadow: var(--shadow-editorial);
+      clip-path: polygon(
+        0% 1.2%, 4% 0%, 9% 1%, 14% 0.2%, 20% 1.1%, 26% 0%, 32% 0.9%, 38% 0.1%,
+        45% 1%, 52% 0%, 59% 0.9%, 66% 0.2%, 73% 1.1%, 80% 0%, 87% 0.9%, 94% 0.2%, 100% 1%,
+        99.3% 10%, 100% 22%, 99.4% 34%, 100% 48%, 99.3% 62%, 100% 76%, 99.4% 89%, 100% 99%,
+        94% 100%, 87% 99.1%, 80% 100%, 73% 99%, 66% 99.9%, 59% 99.1%, 52% 100%,
+        45% 99%, 38% 100%, 31% 99.1%, 24% 100%, 17% 99%, 10% 99.9%, 4% 99.1%, 0% 98.8%,
+        0.6% 88%, 0% 75%, 0.7% 61%, 0% 47%, 0.6% 33%, 0% 19%, 0.6% 8%
+      );
+    }
+
+    .cal-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 6px 10px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .cal-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: var(--sepia);
+    }
+
+    .cal-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px 3px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .cal-dow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      padding-bottom: 5px;
+    }
+
+    .cal-cell {
+      position: relative;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--sepia);
+    }
+
+    .cal-cell.highlight {
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    .cal-heart-ring {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      animation: gentleBeat 2.5s infinite ease-in-out;
+    }
+
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .date-summary-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: var(--sepia);
+      box-shadow: var(--shadow-card);
+    }
+
+    .countdown-row {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-card {
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px 4px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cd-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .cd-lbl {
+      font-size: 12px;
+      color: var(--sepia-soft);
+      margin-top: 3px;
+    }
+
+    .gcal-btn {
+      margin-top: 18px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #fffdf9;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(156, 122, 56, 0.28);
+    }
+
+    /* ==================== 4. LOVE LETTER / POETIC NOTE ==================== */
+    .letter-section {
+      position: relative;
+      padding: 54px 20px;
+      min-height: 370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.44;
+      filter: sepia(0.28) contrast(0.95);
+      z-index: 0;
+    }
+
+    .letter-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(250, 247, 242, 0.72),
+        rgba(243, 237, 226, 0.68),
+        rgba(250, 247, 242, 0.82)
+      );
+      z-index: 1;
+    }
+
+    .letter-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 32px 22px;
+      border-radius: 22px;
+      background: rgba(255, 253, 249, 0.84);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .letter-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(197, 160, 89, 0.45);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .letter-quote-mark {
+      font-family: 'Amiri', serif;
+      font-size: 38px;
+      line-height: 0.7;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      line-height: 1.95;
+      color: var(--sepia);
+    }
+
+    /* ==================== 5. VENUE & EVENING GARDEN SECTION ==================== */
+    .venue-section {
+      position: relative;
+      padding: 54px 20px;
+      color: var(--ivory);
+      text-align: center;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+    }
+
+    .venue-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .venue-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 16, 12, 0.72) 0%,
+        rgba(24, 16, 12, 0.64) 50%,
+        rgba(24, 16, 12, 0.82) 100%
+      );
+      z-index: 1;
+    }
+
+    .venue-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .venue-section .section-title-ar {
+      color: var(--ivory);
+    }
+
+    .venue-section .section-script {
+      color: var(--gold-light);
+    }
+
+    .venue-glass-box {
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: rgba(24, 16, 12, 0.56);
+      border: 1px solid rgba(231, 207, 156, 0.45);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    .venue-hall {
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .venue-city {
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+
+    .venue-dress {
+      font-size: 14px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 207, 156, 0.38);
+      color: var(--ivory-soft);
+      margin-top: 2px;
+    }
+
+    .maps-outline-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      background: rgba(231, 207, 156, 0.08);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .maps-outline-btn:hover,
+    .maps-outline-btn:active {
+      background: var(--gold);
+      color: var(--sepia);
+    }
+
+    /* ==================== 6. SWEET STORY / MEMORY CARD ==================== */
+    .story-section {
+      padding: 40px 20px 26px;
+      background: var(--ivory);
+    }
+
+    .polaroid-card {
+      background: #fffdf9;
+      padding: 14px 14px 22px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.34);
+      box-shadow: var(--shadow-editorial);
+      text-align: center;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ece7de;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption-en {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold-dark);
+    }
+
+    .polaroid-caption-ar {
+      margin-top: 2px;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: var(--sepia);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .editorial-footer {
+      text-align: center;
+      padding: 18px 20px 16px;
+      background: var(--ivory);
+      color: var(--sepia-soft);
+      font-size: 13.5px;
+    }
+
+    .footer-mono {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== 7. STICKY BOTTOM GLASS NAV ==================== */
+    .bottom-glass-nav {
+      position: fixed;
+      bottom: 14px;
+      z-index: 45;
+      width: calc(100% - 32px);
+      max-width: 408px;
+      margin: 0 16px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: var(--glass-ivory);
+      border: 1px solid rgba(197, 160, 89, 0.52);
+      backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 12px 30px rgba(43, 36, 32, 0.22);
+    }
+
+    .glass-nav-link {
+      text-decoration: none;
+      color: var(--sepia-soft);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 999px;
+      transition: color 0.22s ease, background 0.22s ease;
+    }
+
+    .glass-nav-link.active,
+    .glass-nav-link:hover {
+      color: var(--burgundy);
+      background: rgba(197, 160, 89, 0.2);
+    }
+
+    .glass-nav-link svg {
+      width: 17px;
+      height: 17px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Ambient Backdrop (assets/curtain-bg.jpg) -->
+  <div class="desktop-backdrop" aria-hidden="true">
+    <img class="desktop-backdrop-img" id="desktop-bg-img" src="assets/curtain-bg.jpg" alt="" />
+  </div>
+
+  <!-- Mobile Invitation Shell -->
+  <div class="app-shell">
+
+    <!-- Subtle Gold Sparkles -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- 1. GRAND OPENING CURTAIN -->
+    <div class="curtain-overlay" id="curtain-overlay">
+      <div class="curtain-leaf curtain-leaf-left">
+        <div class="curtain-bg-photo" id="curtain-bg-left"></div>
+      </div>
+      <div class="curtain-leaf curtain-leaf-right">
+        <div class="curtain-bg-photo" id="curtain-bg-right"></div>
+      </div>
+      <div class="curtain-vignette"></div>
+
+      <div class="curtain-center">
+        <div class="double-ring-monogram" aria-hidden="true">
+          <svg viewBox="0 0 180 120" width="164" height="110" fill="none" style="position:absolute;inset:0;margin:auto;">
+            <circle cx="72" cy="60" r="37" stroke="#e7cf9c" stroke-width="2.2" />
+            <circle cx="108" cy="60" r="37" stroke="#c5a059" stroke-width="2.2" />
+            <circle cx="72" cy="60" r="33" stroke="rgba(231,207,156,0.35)" stroke-width="0.9" />
+            <circle cx="108" cy="60" r="33" stroke="rgba(231,207,156,0.35)" stroke-width="0.9" />
+          </svg>
+          <span class="monogram-letters" dir="ltr" id="ui-monogram">T &amp; L</span>
+        </div>
+
+        <div class="curtain-en-tag" dir="ltr">Engagement Invitation</div>
+        <div class="curtain-couple" id="ui-curtain-couple">طارق &amp; ليان</div>
+
+        <button class="open-invitation-btn" id="open-curtain-btn" type="button">
+          المس لفتح الدعوة
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+      <button class="ctrl-btn" id="audio-toggle-btn" type="button" aria-label="الصوت" title="تشغيل / إيقاف الصوت">
+        <svg id="audio-on-svg" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="audio-off-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+
+      <button class="ctrl-btn active" id="sparkle-toggle-btn" type="button" aria-label="البريق" title="تبديل البريق الذهبي">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <audio id="bg-audio" src="assets/music.mp3" loop preload="none"></audio>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero-section in-view" id="sec-hero">
+      <img class="hero-frame-img" id="hero-frame-img" src="assets/hero-frame.jpg" alt="إطار الدعوة" />
+      <div class="hero-tulle-scrim"></div>
+
+      <div class="hero-tulle-content">
+        <p class="hero-verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا ﴾</p>
+        <div class="hero-badge" id="ui-event-title">دعوة خطوبة</div>
+        <div class="hero-en-script" dir="ltr" id="ui-en-script">Save the Date · Two Hearts, One Promise</div>
+
+        <div class="hero-names-card">
+          <div class="hero-person">
+            <span id="ui-groom-name">طارق</span>
+            <span class="hero-family" id="ui-groom-family">آل المنصور</span>
+          </div>
+          <div class="hero-amp" dir="ltr">&amp;</div>
+          <div class="hero-person">
+            <span id="ui-bride-name">ليان</span>
+            <span class="hero-family" id="ui-bride-family">آل الحسن</span>
+          </div>
+        </div>
+
+        <p class="hero-hosts" id="ui-hosts-line">
+          يتشرف آل المنصور وآل الحسن بدعوتكم لمشاركتنا فرحة الخطوبة
+        </p>
+      </div>
+    </header>
+
+    <!-- 3. CALENDAR & DATE SECTION -->
+    <section class="editorial-section calendar-section reveal" id="sec-calendar">
+      <div class="calendar-bg-layer" id="calendar-bg-layer"></div>
+      <div class="calendar-scrim"></div>
+
+      <div class="calendar-inner">
+        <div class="section-head">
+          <div class="section-script" dir="ltr">Save The Date</div>
+          <h2 class="section-title-ar">تقويم الخطوبة</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <div class="deckled-calendar">
+          <div class="cal-top-bar" dir="ltr">
+            <span class="cal-month" id="cal-month">May</span>
+            <span class="cal-year" id="cal-year">2027</span>
+          </div>
+          <div class="cal-grid" dir="ltr" id="cal-grid"></div>
+        </div>
+
+        <div class="date-summary-box" id="ui-date-summary">
+          الجمعة 14 مايو 2027 · الساعة 7:30 مساءً
+        </div>
+
+        <div class="countdown-row" dir="ltr">
+          <div class="cd-card">
+            <div class="cd-val" id="cd-days">00</div>
+            <div class="cd-lbl" dir="rtl">أيام</div>
+          </div>
+          <div class="cd-card">
+            <div class="cd-val" id="cd-hours">00</div>
+            <div class="cd-lbl" dir="rtl">ساعات</div>
+          </div>
+          <div class="cd-card">
+            <div class="cd-val" id="cd-mins">00</div>
+            <div class="cd-lbl" dir="rtl">دقائق</div>
+          </div>
+          <div class="cd-card">
+            <div class="cd-val" id="cd-secs">00</div>
+            <div class="cd-lbl" dir="rtl">ثوانٍ</div>
+          </div>
+        </div>
+
+        <a class="gcal-btn" id="gcal-link" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>إضافة الموعد إلى التقويم</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. LOVE LETTER / POETIC NOTE -->
+    <section class="editorial-section letter-section reveal" id="sec-letter">
+      <div class="letter-bg-layer" id="letter-bg-layer"></div>
+      <div class="letter-scrim"></div>
+
+      <div class="letter-frame">
+        <div class="letter-quote-mark">❝</div>
+        <p class="letter-body" id="ui-letter-quote">
+          رسالة العمر... لحبيب العمر، لقد بنيت لك بين أضلعي منزلاً، عسى المقام بالمقيم يليق.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. VENUE & EVENING GARDEN SECTION -->
+    <section class="editorial-section venue-section reveal" id="sec-venue">
+      <div class="venue-bg-layer" id="venue-bg-layer"></div>
+      <div class="venue-scrim"></div>
+
+      <div class="venue-inner">
+        <div class="section-head">
+          <div class="section-script" dir="ltr">The Venue</div>
+          <h2 class="section-title-ar">المكان والأجواء</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <div class="venue-glass-box">
+          <div class="venue-hall" id="ui-venue-name">قاعة الياسمين - فندق الواحة</div>
+          <div class="venue-city" id="ui-venue-city">عمّان</div>
+          <div class="venue-dress" id="ui-dress-code">أناقة رسمية</div>
+
+          <a class="maps-outline-btn" id="ui-maps-btn" href="https://maps.google.com/?q=Amman" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>فتح الموقع على خرائط جوجل</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SWEET STORY / MEMORY CARD -->
+    <section class="editorial-section story-section reveal" id="sec-story">
+      <div class="polaroid-card">
+        <div class="polaroid-img-wrap">
+          <img id="kids-photo-img" src="assets/kids-photo.jpg" alt="منذ الطفولة" />
+        </div>
+        <div class="polaroid-caption-en" dir="ltr">From a dream to forever</div>
+        <div class="polaroid-caption-ar">ومن البداية... كانت الحكاية</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="editorial-footer">
+      <div class="footer-mono" dir="ltr" id="ui-footer-mono">T &amp; L</div>
+      <p id="ui-footer-couple">طارق آل المنصور &amp; ليان آل الحسن</p>
+    </footer>
+
+    <!-- 7. STICKY BOTTOM GLASS NAVIGATION BAR -->
+    <nav class="bottom-glass-nav" aria-label="التنقل">
+      <a class="glass-nav-link active" href="#sec-hero">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>الرئيسية</span>
+      </a>
+      <a class="glass-nav-link" href="#sec-calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>التقويم</span>
+      </a>
+      <a class="glass-nav-link" href="#sec-letter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+        <span>الرسالة</span>
+      </a>
+      <a class="glass-nav-link" href="#sec-venue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>الموقع</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIG — عدّل الأسماء، التواريخ، الروابط، ومسارات الصور هنا
+       ===================================================================== */
+    const CONFIG = {
+      eventTitle: "دعوة خطوبة",
+      englishScript: "Save the Date · Two Hearts, One Promise",
+      monogram: "T & L",
+      groomName: "طارق",
+      groomFamily: "آل المنصور",
+      brideName: "ليان",
+      brideFamily: "آل الحسن",
+      hostsLine: "يتشرف آل المنصور وآل الحسن بدعوتكم لمشاركتنا فرحة الخطوبة",
+      letterQuote: "رسالة العمر... لحبيب العمر، لقد بنيت لك بين أضلعي منزلاً، عسى المقام بالمقيم يليق.",
+      dateText: "الجمعة 14 مايو 2027",
+      timeText: "الساعة 7:30 مساءً",
+      targetIsoDate: "2027-05-14T19:30:00+03:00",
+      calendarYear: 2027,
+      calendarMonth: 5,
+      highlightDay: 14,
+      venueName: "قاعة الياسمين - فندق الواحة",
+      city: "عمّان",
+      dressCode: "أناقة رسمية",
+      mapsUrl: "https://maps.google.com/?q=Amman",
+      assets: {
+        curtainBg: "assets/curtain-bg.jpg",
+        heroFrame: "assets/hero-frame.jpg",
+        calendarBg: "assets/calendar-bg.jpg",
+        letterBg: "assets/letter-bg.jpg",
+        venueBg: "assets/venue-bg.jpg",
+        kidsPhoto: "assets/kids-photo.jpg",
+        music: "assets/music.mp3"
+      }
+    };
+
+    /* ==================== APPLY CONFIG & ASSETS ==================== */
+    function applyConfig() {
+      const coupleFull = `${CONFIG.groomName} ${CONFIG.groomFamily} & ${CONFIG.brideName} ${CONFIG.brideFamily}`;
+      document.title = `${CONFIG.eventTitle} | ${coupleFull}`;
+
+      document.getElementById("ui-monogram").textContent = CONFIG.monogram;
+      document.getElementById("ui-curtain-couple").textContent = `${CONFIG.groomName} & ${CONFIG.brideName}`;
+      document.getElementById("ui-event-title").textContent = CONFIG.eventTitle;
+      document.getElementById("ui-en-script").textContent = CONFIG.englishScript;
+      document.getElementById("ui-groom-name").textContent = CONFIG.groomName;
+      document.getElementById("ui-groom-family").textContent = CONFIG.groomFamily;
+      document.getElementById("ui-bride-name").textContent = CONFIG.brideName;
+      document.getElementById("ui-bride-family").textContent = CONFIG.brideFamily;
+      document.getElementById("ui-hosts-line").textContent = CONFIG.hostsLine;
+      document.getElementById("ui-date-summary").textContent = `${CONFIG.dateText} · ${CONFIG.timeText}`;
+      document.getElementById("ui-letter-quote").textContent = CONFIG.letterQuote;
+      document.getElementById("ui-venue-name").textContent = CONFIG.venueName;
+      document.getElementById("ui-venue-city").textContent = CONFIG.city;
+      document.getElementById("ui-dress-code").textContent = CONFIG.dressCode;
+      document.getElementById("ui-maps-btn").href = CONFIG.mapsUrl;
+      document.getElementById("ui-footer-mono").textContent = CONFIG.monogram;
+      document.getElementById("ui-footer-couple").textContent = coupleFull;
+
+      // Local images from assets/
+      document.getElementById("desktop-bg-img").src = CONFIG.assets.curtainBg;
+      document.getElementById("curtain-bg-left").style.backgroundImage = `url('${CONFIG.assets.curtainBg}')`;
+      document.getElementById("curtain-bg-right").style.backgroundImage = `url('${CONFIG.assets.curtainBg}')`;
+      document.getElementById("hero-frame-img").src = CONFIG.assets.heroFrame;
+      document.getElementById("calendar-bg-layer").style.backgroundImage = `url('${CONFIG.assets.calendarBg}')`;
+      document.getElementById("letter-bg-layer").style.backgroundImage = `url('${CONFIG.assets.letterBg}')`;
+      document.getElementById("venue-bg-layer").style.backgroundImage = `url('${CONFIG.assets.venueBg}')`;
+      document.getElementById("kids-photo-img").src = CONFIG.assets.kidsPhoto;
+
+      // Google Calendar URL
+      const start = new Date(CONFIG.targetIsoDate);
+      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const gcalUrl =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+        `&text=${encodeURIComponent(`${CONFIG.eventTitle} - ${coupleFull}`)}` +
+        `&dates=${fmt(start)}/${fmt(end)}` +
+        `&details=${encodeURIComponent(`${CONFIG.hostsLine}\n${CONFIG.letterQuote}`)}` +
+        `&location=${encodeURIComponent(`${CONFIG.venueName}, ${CONFIG.city}`)}`;
+      document.getElementById("gcal-link").href = gcalUrl;
+    }
+
+    /* ==================== CALENDAR GRID ==================== */
+    function renderCalendar() {
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const dow = ["S", "M", "T", "W", "T", "F", "S"];
+
+      const year = CONFIG.calendarYear;
+      const monthIdx = CONFIG.calendarMonth - 1;
+      document.getElementById("cal-month").textContent = months[monthIdx] || "May";
+      document.getElementById("cal-year").textContent = year;
+
+      const grid = document.getElementById("cal-grid");
+      grid.innerHTML = "";
+
+      dow.forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "cal-dow";
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(year, monthIdx, 1).getDay();
+      const totalDays = new Date(year, monthIdx + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("div");
+        blank.className = "cal-cell";
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-cell";
+        cell.textContent = day;
+
+        if (day === CONFIG.highlightDay) {
+          cell.classList.add("highlight");
+          const ring = document.createElement("span");
+          ring.className = "cal-heart-ring";
+          ring.innerHTML = `
+            <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+              <path d="M32 53C32 53 10 39.5 10 23.5C10 16.7 15.2 11.8 21.3 11.8C25.4 11.8 29.2 13.9 32 17.5C34.8 13.9 38.6 11.8 42.7 11.8C48.8 11.8 54 16.7 54 23.5C54 39.5 32 53 32 53Z"
+                stroke="#c5a059" stroke-width="2.2" fill="rgba(197,160,89,0.14)"/>
+            </svg>
+          `;
+          cell.appendChild(ring);
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    /* ==================== COUNTDOWN ==================== */
+    function startCountdown() {
+      const target = new Date(CONFIG.targetIsoDate).getTime();
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* ==================== CURTAIN & AUDIO ==================== */
+    const curtainOverlay = document.getElementById("curtain-overlay");
+    const openBtn = document.getElementById("open-curtain-btn");
+    const bgAudio = document.getElementById("bg-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+    const audioOnSvg = document.getElementById("audio-on-svg");
+    const audioOffSvg = document.getElementById("audio-off-svg");
+    let playing = false;
+
+    function syncAudioUI() {
+      audioOnSvg.style.display = playing ? "block" : "none";
+      audioOffSvg.style.display = playing ? "none" : "block";
+      audioBtn.classList.toggle("active", playing);
+    }
+
+    openBtn.addEventListener("click", () => {
+      curtainOverlay.classList.add("opened");
+      bgAudio.src = CONFIG.assets.music;
+      bgAudio.play()
+        .then(() => { playing = true; syncAudioUI(); })
+        .catch(() => { playing = false; syncAudioUI(); });
+    });
+
+    audioBtn.addEventListener("click", () => {
+      if (playing) {
+        bgAudio.pause();
+        playing = false;
+        syncAudioUI();
+      } else {
+        bgAudio.play()
+          .then(() => { playing = true; syncAudioUI(); })
+          .catch(() => { playing = false; syncAudioUI(); });
+      }
+    });
+
+    /* ==================== GOLD SPARKLES ==================== */
+    const canvas = document.getElementById("sparkle-canvas");
+    const ctx = canvas.getContext("2d");
+    const sparkleBtn = document.getElementById("sparkle-toggle-btn");
+    let sparklesOn = true;
+    let motes = [];
+
+    function resizeSparkles() {
+      canvas.width = Math.min(window.innerWidth, 440);
+      canvas.height = window.innerHeight;
+    }
+
+    function initMotes() {
+      motes = Array.from({ length: 26 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -Math.random() * 0.32 - 0.1,
+        a: Math.random() * 0.6 + 0.22,
+        p: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (sparklesOn) {
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          m.p += 0.03;
+          if (m.y < -8) { m.y = canvas.height + 8; m.x = Math.random() * canvas.width; }
+          if (m.x < -8) m.x = canvas.width + 8;
+          if (m.x > canvas.width + 8) m.x = -8;
+          const alpha = m.a * (0.65 + 0.35 * Math.sin(m.p));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 160, 89, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(drawSparkles);
+    }
+
+    sparkleBtn.addEventListener("click", () => {
+      sparklesOn = !sparklesOn;
+      canvas.classList.toggle("hidden", !sparklesOn);
+      sparkleBtn.classList.toggle("active", sparklesOn);
+    });
+
+    /* ==================== SCROLL REVEAL & NAV ==================== */
+    function initScroll() {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      const ids = ["sec-hero", "sec-calendar", "sec-letter", "sec-venue"];
+      const links = document.querySelectorAll(".glass-nav-link");
+      window.addEventListener("scroll", () => {
+        const pos = window.scrollY + window.innerHeight * 0.42;
+        let activeId = "sec-hero";
+        for (const id of ids) {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= pos) activeId = id;
+        }
+        links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+      }, { passive: true });
+    }
+
+    window.addEventListener("resize", resizeSparkles);
+    applyConfig();
+    renderCalendar();
+    startCountdown();
+    resizeSparkles();
+    initMotes();
+    drawSparkles();
+    initScroll();
+  </script>
+</body>
+</html>
